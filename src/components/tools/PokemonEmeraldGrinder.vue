@@ -35,6 +35,8 @@ const speciesOptions = emeraldData.species.map((species) => ({
   optionLabel: `#${String(species.nationalDex).padStart(3, "0")} ${species.name}`,
 }));
 
+const MAX_SPECIES_SUGGESTIONS = 8;
+
 const speciesQuery = ref("");
 const currentLevel = ref(50);
 const currentExperience = ref(0);
@@ -57,6 +59,19 @@ const selectedSpecies = computed(() => {
       species.optionLabel.toLowerCase() === normalized ||
       species.name.toLowerCase() === normalized,
   );
+});
+
+const speciesSuggestions = computed(() => {
+  const query = speciesQuery.value.trim().toLowerCase();
+  if (!query) return [];
+
+  return speciesOptions
+    .filter(
+      (species) =>
+        species.name.toLowerCase().includes(query) ||
+        species.optionLabel.toLowerCase().includes(query),
+    )
+    .slice(0, MAX_SPECIES_SUGGESTIONS);
 });
 
 const experienceRange = computed(() => {
@@ -144,7 +159,7 @@ const runSimulation = async (newSeed = false): Promise<void> => {
             />
             <datalist id="emerald-species">
               <option
-                v-for="species in speciesOptions"
+                v-for="species in speciesSuggestions"
                 :key="species.id"
                 :value="species.optionLabel"
               />

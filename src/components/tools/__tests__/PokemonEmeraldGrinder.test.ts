@@ -32,4 +32,26 @@ describe("Pokémon Emerald Grind Simulator", () => {
     expect(wrapper.text()).toContain("Fix these inputs");
     expect(wrapper.text()).toContain("Choose a valid Pokémon");
   });
+
+  it("only gives the browser a small set of matching Pokémon suggestions", async () => {
+    const wrapper = await mountTool();
+    const speciesInput = wrapper.find<HTMLInputElement>(".species-field input");
+
+    expect(wrapper.findAll("#emerald-species option")).toHaveLength(0);
+
+    await speciesInput.setValue("a");
+    expect(
+      wrapper.findAll("#emerald-species option").length,
+    ).toBeLessThanOrEqual(8);
+
+    await speciesInput.setValue("Swampert");
+    expect(
+      wrapper
+        .findAll("#emerald-species option")
+        .map((option) => option.element.value),
+    ).toContain("#260 Swampert");
+
+    await wrapper.find("form").trigger("submit");
+    expect(wrapper.text()).not.toContain("Choose a valid Pokémon");
+  });
 });
