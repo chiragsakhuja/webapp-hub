@@ -101,7 +101,7 @@ The no-scroll design is a functional constraint, not just decoration. New conten
 
 ## Testing seams
 
-There are currently no tests. The most valuable initial unit coverage would target deterministic state in `useWorkoutTimer.ts`:
+Existing Vitest coverage targets the Pokémon Emerald tool: pure mechanics and simulator logic in `src/lib/emerald/__tests__/` and the component in `src/components/tools/__tests__/`. The workout and countdown tools have no tests yet. The most valuable next unit coverage would target deterministic state in `useWorkoutTimer.ts`:
 
 - time formatting and progress percentages;
 - exercise and round advancement;
