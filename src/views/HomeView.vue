@@ -206,15 +206,15 @@ onMounted(() => {
 
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
   width: 100%;
 }
 
 .tool-card {
   background: rgba(255,255,255,0.15);
   border-radius: 12px;
-  padding: 32px 24px;
+  padding: 20px 16px;
   text-decoration: none;
   color: white;
   transition: all 0.2s ease;
@@ -240,14 +240,14 @@ onMounted(() => {
 }
 
 .tool-icon {
-  font-size: 3rem;
-  margin-bottom: 16px;
+  font-size: 2rem;
+  margin-bottom: 8px;
 }
 
 .tool-name {
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 0;
   text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
 }
 
@@ -287,8 +287,8 @@ onMounted(() => {
   }
   
   .tools-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
   }
   
   .empty-state {
@@ -306,15 +306,15 @@ onMounted(() => {
   }
   
   .tool-card {
-    padding: 24px 20px;
+    padding: 16px 12px;
   }
   
   .tool-icon {
-    font-size: 2.5rem;
+    font-size: 1.75rem;
   }
   
   .tool-name {
-    font-size: 1.3rem;
+    font-size: 1rem;
   }
 }
 
