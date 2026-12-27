@@ -25,6 +25,11 @@ const router = createRouter({
       name: 'pokemon-emerald-grinder',
       component: () => import('../components/tools/PokemonEmeraldGrinder.vue'),
     },
+    {
+      path: '/tempo-analyzer',
+      name: 'tempo-analyzer',
+      component: () => import('../components/tools/TempoAnalyzer.vue'),
+    },
 
     // Catch-all route for 404
     {

@@ -33,6 +33,13 @@ const tools = ref<Tool[]>([
     path: '/pokemon-emerald-grinder',
     status: 'available'
   },
+  {
+    id: 'tempo-analyzer',
+    name: 'Tempo Analyzer',
+    icon: '🎵',
+    path: '/tempo-analyzer',
+    status: 'available'
+  },
   // Add your tools here - examples for demonstration structure
   // {
   //   id: 'calculator',

@@ -21,6 +21,10 @@ index.html
            -> PokemonEmeraldGrinder
               -> emerald mechanics + Monte Carlo simulator
               -> pinned, generated Emerald data
+           -> TempoAnalyzer
+              -> TempoChart
+              -> useMicrophone (AudioWorklet) + useWakeLock
+              -> onset extraction + tempo estimation
 ```
 
 The application is entirely client-side. Vue Router uses HTML5 history mode, and `public/_redirects` rewrites Cloudflare Pages requests to `index.html`. If this fallback is removed or narrowed, direct loads of tool routes will fail in production.
@@ -93,6 +97,22 @@ Validated species + level/EXP + nature + IVs/EVs
 
 Visible current stats are validation-only because Gen III may not recalculate newly earned EVs until a level-up or other refresh. Evolution, damage, party EXP sharing, held-item modifiers, Pokérus, and encounter-changing abilities are intentionally outside this tool's model.
 
+## Tempo analyzer flow
+
+```text
+Microphone -> AudioWorklet chunks -> OnsetExtractor -> live estimateTempo -> WAV blob on stop
+Upload     -> decodeAudioData     -> OnsetExtractor -> estimateTempo      -> original file
+Either     -> TempoChart + <audio> element sharing one cursor
+```
+
+`estimateTempo` autocorrelates the onset envelope in each window, scores tempos from 40 to 240 BPM, and picks a continuous path through them. Windows are centred on each point and cut short at the ends of the recording. A null BPM means no steady beat was found and is drawn as a gap. Half/double time is musically ambiguous, so the UI offers a multiplier.
+
+Trimming is non-destructive: `trimStart` and `trimEnd` select a slice of the onset data to analyze, while the audio element keeps the whole recording. The cursor and graph use clip time (zero at `trimStart`), so convert when touching `audio.currentTime`; playback is stopped at `trimEnd` in code.
+
+`video.ts` renders the kept part to a file with WebCodecs, faster than real time where the device allows: MP4 (H.264/AAC) when the browser can encode both, otherwise WebM. It draws on a canvas from the same `layoutChart` geometry as the SVG graph. Replacing the recording or unmounting aborts an export.
+
+Changing the window or trim only repeats `estimateTempo`; the onset data is kept. Unmounting must stop the microphone, release wake lock, pause playback, and revoke the object URL. The `job` counter discards async work from a replaced recording.
+
 ## Styling and layout
 
 `App.vue` defines global styles and locks the document to the viewport. Tool and view styles are scoped locally. `ToolLayout.vue` constrains tool content to 800px and supports opt-in internal scrolling for input-heavy tools, while simpler tools typically constrain themselves to 500px.
@@ -101,7 +121,7 @@ The no-scroll design is a functional constraint, not just decoration. New conten
 
 ## Testing seams
 
-Existing Vitest coverage targets the Pokémon Emerald tool: pure mechanics and simulator logic in `src/lib/emerald/__tests__/` and the component in `src/components/tools/__tests__/`. The workout and countdown tools have no tests yet. The most valuable next unit coverage would target deterministic state in `useWorkoutTimer.ts`:
+Existing Vitest coverage targets the Pokémon Emerald tool: pure mechanics and simulator logic in `src/lib/emerald/__tests__/` and the component in `src/components/tools/__tests__/`. The Tempo Analyzer follows the same split, with synthesized audio in `src/lib/tempo/__tests__/`. The workout and countdown tools have no tests yet. The most valuable next unit coverage would target deterministic state in `useWorkoutTimer.ts`:
 
 - time formatting and progress percentages;
 - exercise and round advancement;

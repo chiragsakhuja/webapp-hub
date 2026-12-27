@@ -15,6 +15,7 @@ A modern, responsive collection of simple single-page tools built with Vue.js an
 - Ab Workout Timer
 - Random Countdown
 - Pokémon Emerald Grind Simulator
+- Tempo Analyzer
 
 ## Design Theme
 
