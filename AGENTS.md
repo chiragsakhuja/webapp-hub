@@ -48,9 +48,10 @@ The repository should pass this read-only lint command. If it does not, distingu
 ## Code map
 
 - `src/main.ts` creates the app and installs Pinia and the router.
-- `src/App.vue` owns global viewport, theme, button, and card styles.
+- `src/App.vue` owns global viewport, heading, button, and card styles.
+- `src/assets/theme.css` defines every color as a CSS variable, for light and dark mode. The script in `index.html` picks the starting mode and `src/components/ThemeToggle.vue` switches it.
 - `src/router/index.ts` defines all routes and the unknown-route redirect.
-- `src/views/HomeView.vue` is the landing-page catalog. Its `tools` array is separate from the router and must be kept in sync manually.
+- `src/views/HomeView.vue` is the landing-page catalog. Its `tools` array is separate from the router and must be kept in sync manually. Tools marked `hidden` keep their route but are not listed.
 - `src/components/tools/ToolLayout.vue` supplies the shared tool page shell and back link.
 - `src/components/tools/AbWorkout.vue` orchestrates workout UI, timer, audio, wake lock, and mini-window mode.
 - `src/composables/useWorkoutTimer.ts` owns workout state transitions and progress calculations.
@@ -71,7 +72,7 @@ The repository should pass this read-only lint command. If it does not, distingu
 - Prefer Composition API primitives (`ref`, `computed`, lifecycle hooks) and explicit TypeScript interfaces for props and emitted events.
 - Use the `@/` alias for imports rooted at `src/`; use relative imports for tightly coupled sibling components.
 - Keep tool-specific UI in `src/components/tools/`. Extract reusable stateful behavior into `src/composables/` when more than one component or substantial orchestration benefits from it.
-- Preserve the existing visual language: purple/blue gradient, translucent cards, white text, green primary actions, yellow secondary actions, rounded corners, and responsive rules.
+- Preserve the existing visual language, which matches chiragsakhuja.com: flat backgrounds, thin rules, Montserrat headings, Maven Pro text, purple primary actions, and outlined secondary actions. Use the variables in `src/assets/theme.css` instead of literal colors, and check both light and dark mode.
 - Preserve the full-viewport/no-scroll assumption unless the task intentionally changes layout behavior. Test both mobile portrait and short landscape layouts when touching sizing.
 - Treat audio playback, wake lock, `window.open`, and timers as fallible browser capabilities. Keep graceful failure paths and clean them up on unmount.
 - Avoid drive-by reformatting and unrelated cleanup.
@@ -82,7 +83,7 @@ Adding a tool requires all of the following:
 
 1. Create `src/components/tools/<ToolName>.vue`, normally wrapped in `ToolLayout`.
 2. Add a lazy-loaded route in `src/router/index.ts`.
-3. Add the matching catalog entry in `src/views/HomeView.vue`.
+3. Add the matching catalog entry in `src/views/HomeView.vue`, with a one-line description and a 24x24 line icon.
 4. Confirm direct navigation and refresh work through SPA fallback behavior.
 5. Exercise the page at narrow mobile width and desktop width.
 

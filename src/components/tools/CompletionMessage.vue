@@ -10,7 +10,7 @@ defineProps<Props>()
 
 <template>
   <div class="completion-message" :class="{ 'mini-mode': isMiniMode, 'mobile': isMobile }">
-    <h2>🎉 Workout Complete! 🎉</h2>
+    <h2>Workout complete!</h2>
     <p>Great job completing all {{ totalRounds }} rounds!</p>
   </div>
 </template>
@@ -21,7 +21,11 @@ defineProps<Props>()
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: rgba(0,0,0,0.9);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  width: max-content;
+  max-width: calc(100vw - 32px);
   padding: 30px;
   border-radius: 12px;
   text-align: center;
@@ -32,12 +36,11 @@ defineProps<Props>()
 .completion-message h2 {
   font-size: 2.2rem;
   margin-bottom: 15px;
-  color: #51cf66;
+  color: var(--color-success);
 }
 
 .completion-message p {
   font-size: 1.2rem;
-  color: #ccc;
 }
 
 @keyframes celebration {

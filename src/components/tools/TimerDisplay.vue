@@ -35,14 +35,15 @@ defineProps<Props>()
   justify-content: center;
   align-items: center;
   width: 100%;
-  min-height: 0;
+  flex-shrink: 0;
 }
 
 .exercise-name {
   font-size: 1.8rem;
   font-weight: 600;
   margin-bottom: 30px;
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  color: var(--color-heading);
+  font-family: var(--font-heading);
   line-height: 1.2;
 }
 
@@ -50,17 +51,20 @@ defineProps<Props>()
   font-size: 6rem;
   font-weight: bold;
   margin-bottom: 30px;
-  text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
   transition: all 0.3s ease;
 }
 
 .timer-display.warning {
-  color: #ff6b6b;
+  color: var(--color-danger);
   animation: pulse 1s infinite;
 }
 
 .timer-display.finished {
-  color: #51cf66;
+  color: var(--color-success);
 }
 
 @keyframes pulse {
@@ -92,14 +96,16 @@ defineProps<Props>()
 
 /* Landscape orientation adjustments */
 @media (orientation: landscape) and (max-height: 600px) {
-  .timer-display {
-    font-size: 3.5rem;
-    margin-bottom: 15px;
+  .timer-container .timer-display,
+  .timer-container.mobile .timer-display {
+    font-size: 3.2rem;
+    margin-bottom: 4px;
   }
-  
-  .exercise-name {
+
+  .timer-container .exercise-name,
+  .timer-container.mobile .exercise-name {
     font-size: 1.2rem;
-    margin-bottom: 15px;
+    margin-bottom: 4px;
   }
 }
 </style>

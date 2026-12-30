@@ -37,10 +37,10 @@ describe('Tempo Analyzer', () => {
   it('explains when recording is unsupported', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     const wrapper = mountTool()
-    await wrapper.find('button').trigger('click')
+    await wrapper.find('.sources button').trigger('click')
     await flushPromises()
     expect(wrapper.find('.message').text()).toContain('could not be started')
-    expect(wrapper.find('button').text()).toBe('Record')
+    expect(wrapper.find('.sources button').text()).toBe('Record')
   })
 
   it('reports files that cannot be decoded', async () => {

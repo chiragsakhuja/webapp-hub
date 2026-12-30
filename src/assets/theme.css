@@ -1,0 +1,70 @@
+/* Colors for light and dark mode, matched to chiragsakhuja.com. */
+:root {
+  color-scheme: light;
+  --color-body: #fff;
+  --color-nav: #fff;
+  --color-card: #f7f9ff;
+  --color-line: #dfe3f0;
+  --color-heading: #00113e;
+  --color-text: #4a4e5e;
+  --color-link: #7227a0;
+  --color-footer: #7227a0;
+
+  /* Controls. The fills sit behind white text. */
+  --color-field: #fff;
+  --color-field-line: #868ba3;
+  --color-track: #dfe3f0;
+  --color-fill: #7227a0;
+  --color-fill-hover: #5b1e81;
+  --color-danger-fill: #c42b3c;
+  --color-danger-fill-hover: #a52231;
+
+  /* Status */
+  --color-accent: #d93a4a;
+  --color-success: #1e7b3a;
+  --color-danger: #c42b3c;
+  --color-danger-bg: #fdecee;
+  --color-danger-line: #e8a5ad;
+  --color-warning-bg: #fff6db;
+  --color-warning-line: #dfbd62;
+
+  /* App icons, stepping through the logo's gradient */
+  --color-icon-1: #1f3fe0;
+  --color-icon-2: #5a2fc4;
+  --color-icon-3: #a3246f;
+  --color-icon-4: #d32f2f;
+
+  --font-body: 'Maven Pro Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Montserrat Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-body: #150e1d;
+  --color-nav: #1a1224;
+  --color-card: #20162c;
+  --color-line: #3a2a4c;
+  --color-heading: #f6effb;
+  --color-text: #c8bdd3;
+  --color-link: #cc96f2;
+  --color-footer: #4a1a6b;
+
+  --color-field: #1a1224;
+  --color-field-line: #8a769e;
+  --color-track: #3a2a4c;
+  --color-fill: #8433b8;
+  --color-fill-hover: #9642cc;
+
+  --color-accent: #ff8a80;
+  --color-success: #6fd08c;
+  --color-danger: #ff9a9f;
+  --color-danger-bg: #3a1722;
+  --color-danger-line: #8a3a4b;
+  --color-warning-bg: #33260f;
+  --color-warning-line: #7d601f;
+
+  --color-icon-1: #7f98ff;
+  --color-icon-2: #ae95ff;
+  --color-icon-3: #e58fc4;
+  --color-icon-4: #ff8a80;
+}

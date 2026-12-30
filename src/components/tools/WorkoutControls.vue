@@ -23,7 +23,7 @@ defineEmits<Emits>()
 <template>
   <div class="controls" :class="{ 'mini-mode': isMiniMode, 'mobile': isMobile }">
     <div v-if="!isRunning && !isFinished" class="control-group">
-      <button @click="$emit('startWorkout')" class="start-btn btn-primary">
+      <button @click="$emit('startWorkout')" class="btn btn-primary start-btn">
         Start Workout
       </button>
       
@@ -33,16 +33,17 @@ defineEmits<Emits>()
         @click="$emit('openMiniWindow')" 
         class="popout-btn"
         title="Open in mini window"
+        aria-label="Open in mini window"
       >
         <OpenInNewIcon />
       </button>
     </div>
     
-    <button v-if="isRunning" @click="$emit('pauseWorkout')" class="pause-btn btn-secondary">
+    <button v-if="isRunning" @click="$emit('pauseWorkout')" class="btn btn-secondary pause-btn">
       {{ isPaused ? 'Resume' : 'Pause' }}
     </button>
     
-    <button v-if="isFinished" @click="$emit('resetWorkout')" class="restart-btn btn-primary">
+    <button v-if="isFinished" @click="$emit('resetWorkout')" class="btn btn-primary restart-btn">
       Start Again
     </button>
   </div>
@@ -69,8 +70,9 @@ defineEmits<Emits>()
 }
 
 .popout-btn {
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
+  background: transparent;
+  color: var(--color-link);
+  border: 1px solid currentColor;
   border-radius: 8px;
   padding: 16px;
   font-size: 1.2rem;
@@ -84,30 +86,20 @@ defineEmits<Emits>()
 }
 
 .popout-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: scale(1.1);
+  background: var(--color-card);
 }
 
 .popout-btn svg {
   width: 20px;
   height: 20px;
-  fill: white;
+  fill: currentColor;
 }
 
 .start-btn, .restart-btn, .pause-btn {
   padding: 16px 32px;
   font-size: 1.4rem;
-  font-weight: 600;
-  border-radius: 8px;
-  cursor: pointer;
-  border: none;
-  transition: all 0.2s ease;
   width: 100%;
   max-width: 300px;
-}
-
-.start-btn:hover, .restart-btn:hover, .pause-btn:hover {
-  transform: translateY(-1px);
 }
 
 /* Mini mode styles */
@@ -123,5 +115,15 @@ defineEmits<Emits>()
   max-width: 180px;
 }
 
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 600px) {
+  .controls {
+    padding-bottom: 4px;
+  }
 
-</style> 
+  .start-btn, .restart-btn, .pause-btn {
+    padding: 12px 24px;
+    font-size: 1.2rem;
+  }
+}
+</style>

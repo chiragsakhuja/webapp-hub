@@ -540,6 +540,8 @@ onBeforeUnmount(() => {
 
 .upload {
   position: relative;
+  /* Safari lets the hidden file input widen the page, which then scrolls sideways. */
+  overflow: hidden;
 }
 
 .upload input {
@@ -553,23 +555,20 @@ onBeforeUnmount(() => {
 .upload:focus-within,
 .btn:focus-visible,
 .small-btn:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid var(--color-link);
   outline-offset: 2px;
 }
 
 .message {
   text-align: center;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.9);
 }
 
-.result,
-.result:hover {
+.result {
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 16px;
-  background: rgba(24, 20, 60, 0.6);
 }
 
 .readout {
@@ -577,12 +576,11 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 20px;
-  color: rgba(255, 255, 255, 0.85);
 }
 
 .readout strong {
   font-size: 1.8rem;
-  color: white;
+  color: var(--color-heading);
 }
 
 .source-name {
@@ -605,7 +603,7 @@ onBeforeUnmount(() => {
 progress {
   flex: 1 1 100px;
   max-width: 260px;
-  accent-color: #51cf66;
+  accent-color: var(--color-link);
 }
 
 .trim,
@@ -625,7 +623,6 @@ progress {
 
 .hint {
   font-size: 0.86rem;
-  color: rgba(255, 255, 255, 0.75);
 }
 
 .settings {
@@ -633,7 +630,7 @@ progress {
   flex-wrap: wrap;
   gap: 14px 28px;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid var(--color-line);
   font-size: 0.92rem;
 }
 
@@ -646,7 +643,7 @@ progress {
 
 .window-setting input {
   width: 100%;
-  accent-color: #51cf66;
+  accent-color: var(--color-link);
 }
 
 .scale-setting {
@@ -662,10 +659,10 @@ progress {
 
 .small-btn {
   padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--color-field-line);
   border-radius: 8px;
   background: transparent;
-  color: white;
+  color: var(--color-heading);
   font: inherit;
   cursor: pointer;
 }
@@ -676,7 +673,8 @@ progress {
 }
 
 .small-btn[aria-pressed='true'] {
-  background: rgba(255, 255, 255, 0.25);
-  border-color: white;
+  background: var(--color-fill);
+  border-color: var(--color-fill);
+  color: white;
 }
 </style>

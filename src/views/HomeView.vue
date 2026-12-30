@@ -1,369 +1,239 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 
-// Define the tools that will be available
 interface Tool {
   id: string
   name: string
+  description: string
+  /** Path data for a 24x24 line icon. */
   icon: string
+  color: string
   path: string
-  status: 'available' | 'coming-soon'
+  /** Hidden tools keep their route but are not listed here. */
+  hidden?: boolean
 }
 
-const tools = ref<Tool[]>([
-  {
-    id: 'ab-workout',
-    name: 'Ab Workout Timer',
-    icon: '💪',
-    path: '/ab-workout',
-    status: 'available'
-  },
+const tools: Tool[] = [
   {
     id: 'random-countdown',
     name: 'Random Countdown',
-    icon: '⏰',
+    description: 'Set a minimum and maximum, and an alarm goes off somewhere in between.',
+    icon: 'M4 13a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 8.5V13l3 2M9.5 2h5',
+    color: 'var(--color-icon-2)',
     path: '/random-countdown',
-    status: 'available'
   },
   {
     id: 'pokemon-emerald-grinder',
     name: 'Pokémon Emerald Grind Simulator',
-    icon: '🟢',
+    description: 'Simulate wild battles to see how long the next level will take.',
+    icon: 'M4 4v16h16M7 16c5-.5 8-3 11-10',
+    color: 'var(--color-icon-3)',
     path: '/pokemon-emerald-grinder',
-    status: 'available'
+    hidden: true,
   },
   {
     id: 'tempo-analyzer',
     name: 'Tempo Analyzer',
-    icon: '🎵',
+    description: 'Record or upload a performance and see where the tempo drifts.',
+    icon: 'M3 13h3l2-6 3.5 11L15 9l1.8 4H21',
+    color: 'var(--color-icon-4)',
     path: '/tempo-analyzer',
-    status: 'available'
   },
-  // Add your tools here - examples for demonstration structure
-  // {
-  //   id: 'calculator',
-  //   name: 'Calculator',
-  //   icon: '🧮',
-  //   path: '/calculator',
-  //   status: 'available'
-  // },
-])
+  {
+    id: 'ab-workout',
+    name: 'Ab Workout Timer',
+    description: 'Three rounds of planks, twists, and dead bugs, with audio cues for every interval.',
+    icon: 'M4 7h7M14 7h2M19 7h1M4 12h4M11 12h9M4 17h9M16 17h4',
+    color: 'var(--color-icon-1)',
+    path: '/ab-workout',
+  },
+]
 
-onMounted(() => {
-  // Any initialization logic can go here
-})
+const listedTools = tools.filter((tool) => !tool.hidden)
+const year = new Date().getFullYear()
 </script>
 
 <template>
   <div class="home">
-    <!-- Header -->
-    <div class="header">
+    <header class="site-header">
+      <a class="brand" href="https://chiragsakhuja.com">
+        <img class="logo-light" src="/logo.png" alt="" width="32" height="32" />
+        <img class="logo-dark" src="/logo-dark.png" alt="" width="32" height="32" />
+        <span>Chirag Sakhuja</span>
+      </a>
+      <ThemeToggle />
+    </header>
+
+    <main class="content">
       <h1>Apps</h1>
-    </div>
+      <ul class="tools">
+        <li v-for="tool in listedTools" :key="tool.id">
+          <RouterLink :to="tool.path" class="tool">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true" :style="{ color: tool.color }">
+              <path :d="tool.icon" />
+            </svg>
+            <span class="tool-text">
+              <span class="tool-name">{{ tool.name }}</span>
+              <span class="tool-description">{{ tool.description }}</span>
+            </span>
+            <svg class="tool-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </RouterLink>
+        </li>
+      </ul>
+    </main>
 
-    <!-- Tools Grid -->
-    <div class="tools-container">
-      <div v-if="tools.length === 0" class="empty-state">
-        <div class="empty-icon">🛠️</div>
-        <h2>No Tools Available Yet</h2>
-        <p>Tools will appear here once they are added to the collection.</p>
-        <div class="getting-started">
-          <h3>Getting Started</h3>
-          <p>To add a new tool:</p>
-          <ol>
-            <li>Create a new component in <code>src/components/tools/</code></li>
-            <li>Add a route in <code>src/router/index.ts</code></li>
-            <li>Update the tools array in this view</li>
-          </ol>
-        </div>
-      </div>
-
-      <div v-else class="tools-grid">
-        <RouterLink 
-          v-for="tool in tools" 
-          :key="tool.id"
-          :to="tool.path"
-          class="tool-card"
-          :class="{ 'coming-soon': tool.status === 'coming-soon' }"
-        >
-          <div class="tool-icon">{{ tool.icon }}</div>
-          <h3 class="tool-name">{{ tool.name }}</h3>
-          <div v-if="tool.status === 'coming-soon'" class="coming-soon-badge">
-            Coming Soon
-          </div>
-        </RouterLink>
-      </div>
-    </div>
-
-    <!-- Footer -->
-    <div class="footer">
-    </div>
+    <footer class="site-footer">© {{ year }} Chirag Sakhuja</footer>
   </div>
 </template>
 
 <style scoped>
 .home {
-  width: 100vw;
   height: 100vh;
   height: 100dvh;
-  min-height: 100vh;
-  min-height: 100dvh;
-  min-height: -webkit-fill-available;
   display: flex;
   flex-direction: column;
-  padding: 20px;
-  box-sizing: border-box;
-  margin: 0;
-}
-
-.header {
-  text-align: center;
-  margin-bottom: 40px;
-  flex-shrink: 0;
-}
-
-.header h1 {
-  font-size: 3rem;
-  font-weight: bold;
-  margin-bottom: 16px;
-  color: white;
-}
-
-.subtitle {
-  font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.8);
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-}
-
-.tools-container {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  width: 100%;
-  margin: 0 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-.empty-state {
-  text-align: center;
-  max-width: 600px;
-  padding: 40px;
+.site-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Lines up with .content, which is 1040px wide inside its padding. */
+  padding: 14px max(20px, calc(50% - 520px));
+  background: var(--color-nav);
+  border-bottom: 1px solid var(--color-line);
 }
 
-.empty-icon {
-  font-size: 4rem;
-  margin-bottom: 24px;
+.site-header .theme-toggle {
+  margin-right: -11px;
 }
 
-.empty-state h2 {
-  font-size: 2rem;
-  margin-bottom: 16px;
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-}
-
-.empty-state p {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 32px;
-  line-height: 1.6;
-}
-
-.getting-started {
-  background: rgba(255,255,255,0.15);
-  border-radius: 12px;
-  padding: 24px;
-  text-align: left;
-  margin-top: 32px;
-  border: 1px solid rgba(255,255,255,0.2);
-}
-
-.getting-started h3 {
-  margin-bottom: 16px;
-  color: #ffd43b;
-  font-size: 1.3rem;
-}
-
-.getting-started p {
-  margin-bottom: 12px;
-  font-size: 1rem;
-}
-
-.getting-started ol {
-  margin-left: 20px;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.getting-started ol li {
-  margin-bottom: 8px;
-  line-height: 1.5;
-}
-
-.getting-started code {
-  background: rgba(0,0,0,0.3);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-family: 'Monaco', 'Consolas', monospace;
-  color: #ffd43b;
-  font-size: 0.9rem;
-}
-
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 16px;
-  width: 100%;
-}
-
-.tool-card {
-  background: rgba(255,255,255,0.15);
-  border-radius: 12px;
-  padding: 20px 16px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  letter-spacing: 2px;
   text-decoration: none;
-  color: white;
-  transition: all 0.2s ease;
-  text-align: center;
-  position: relative;
-  border: 1px solid rgba(255,255,255,0.2);
-  cursor: pointer;
+  text-transform: uppercase;
 }
 
-.tool-card:hover {
-  background: rgba(255,255,255,0.25);
-  transform: translateY(-2px);
+.logo-dark,
+:root[data-theme='dark'] .logo-light {
+  display: none;
 }
 
-.tool-card.coming-soon {
-  opacity: 0.7;
-  cursor: not-allowed;
+:root[data-theme='dark'] .logo-dark {
+  display: block;
 }
 
-.tool-card.coming-soon:hover {
-  transform: none;
-  background: rgba(255,255,255,0.15);
+.content {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-content: start;
+  gap: 40px;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 20px;
 }
 
-.tool-icon {
-  font-size: 2rem;
-  margin-bottom: 8px;
+h1 {
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tools {
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 24px 4px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.tool:hover {
+  background: var(--color-card);
+}
+
+.tool:focus-visible {
+  outline-offset: -2px;
+}
+
+.tool-icon,
+.tool-arrow {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tool-arrow {
+  width: 20px;
+  height: 20px;
+  color: var(--color-link);
+}
+
+.tool-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .tool-name {
-  font-size: 1.1rem;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
   font-weight: 600;
-  margin-bottom: 0;
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  line-height: 1.3;
 }
 
-.coming-soon-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: #ffd43b;
-  color: #333;
-  padding: 4px 12px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
+.tool-description {
+  font-size: 1.06rem;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.footer {
-  text-align: center;
-  padding: 24px 0;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.9rem;
-  margin-top: auto;
+.site-footer {
   flex-shrink: 0;
+  padding: 22px 20px;
+  background: var(--color-footer);
+  color: #fff;
+  font-size: 0.94rem;
+  text-align: center;
 }
 
-/* Mobile responsive adjustments */
-@media (max-width: 768px) {
-  .home {
-    padding: 16px;
-  }
-  
-  .header h1 {
-    font-size: 2.5rem;
-  }
-  
-  .subtitle {
-    font-size: 1.1rem;
-  }
-  
-  .tools-grid {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 12px;
-  }
-  
-  .empty-state {
-    padding: 24px;
-  }
-  
-  .getting-started {
-    padding: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .header h1 {
-    font-size: 2rem;
-  }
-  
-  .tool-card {
-    padding: 16px 12px;
-  }
-  
-  .tool-icon {
-    font-size: 1.75rem;
-  }
-  
-  .tool-name {
-    font-size: 1rem;
-  }
-}
-
-/* Landscape orientation adjustments */
-@media (orientation: landscape) and (max-height: 600px) {
-  .home {
-    padding: 16px;
-  }
-  
-  .header {
-    margin-bottom: 24px;
-  }
-  
-  .header h1 {
-    font-size: 2rem;
-    margin-bottom: 8px;
-  }
-  
-  .subtitle {
-    font-size: 1rem;
-  }
-}
-
-/* Desktop specific adjustments */
-@media (min-width: 1024px) {
-  .home {
-    padding: 40px 60px;
-  }
-  
-  .header h1 {
-    font-size: 3.5rem;
-  }
-  
-  .empty-state {
-    max-width: 700px;
-    padding: 60px 40px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .home {
-    padding: 60px 80px;
+@media (max-width: 760px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 32px 20px 48px;
   }
 }
 </style>
