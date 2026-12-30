@@ -540,6 +540,8 @@ onBeforeUnmount(() => {
 
 .upload {
   position: relative;
+  /* Safari lets the hidden file input widen the page, which then scrolls sideways. */
+  overflow: hidden;
 }
 
 .upload input {
