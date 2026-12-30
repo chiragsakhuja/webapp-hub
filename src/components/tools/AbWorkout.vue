@@ -214,7 +214,8 @@ onBeforeUnmount(() => {
 
 .round-indicator {
   font-size: 1.2rem;
-  background: rgba(255,255,255,0.2);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
   padding: 8px 16px;
   border-radius: 8px;
   display: inline-block;
@@ -229,7 +230,12 @@ onBeforeUnmount(() => {
 /* Landscape orientation adjustments */
 @media (orientation: landscape) and (max-height: 600px) {
   .workout-content {
-    padding: 10px;
+    gap: 8px;
+  }
+
+  .round-indicator {
+    font-size: 0.9rem;
+    padding: 4px 12px;
   }
 }
 </style> 

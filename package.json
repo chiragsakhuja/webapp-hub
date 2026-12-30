@@ -16,6 +16,8 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@fontsource-variable/maven-pro": "^6.0.1",
+    "@fontsource-variable/montserrat": "^6.0.1",
     "mdi-vue3": "^7.4.47",
     "mediabunny": "^1.66.8",
     "pinia": "^2.2.6",

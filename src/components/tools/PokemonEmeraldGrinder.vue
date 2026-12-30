@@ -501,11 +501,9 @@ const runSimulation = async (newSeed = false): Promise<void> => {
 .results-heading p,
 .assumptions p {
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.84);
 }
 
 .field small {
-  color: rgba(255, 255, 255, 0.7);
   line-height: 1.25;
 }
 
@@ -533,7 +531,7 @@ const runSimulation = async (newSeed = false): Promise<void> => {
 .stat-label {
   font-size: 0.86rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--color-heading);
 }
 
 input,
@@ -541,20 +539,16 @@ select {
   width: 100%;
   min-width: 0;
   padding: 10px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--color-field-line);
   border-radius: 8px;
-  background: rgba(16, 19, 45, 0.4);
-  color: white;
+  background: var(--color-field);
+  color: var(--color-heading);
   font: inherit;
-}
-
-select option {
-  color: #222;
 }
 
 input:focus,
 select:focus {
-  outline: 2px solid #51cf66;
+  outline: 2px solid var(--color-link);
   outline-offset: 1px;
 }
 
@@ -585,13 +579,16 @@ h3 {
   flex-shrink: 0;
   padding: 7px 10px;
   border-radius: 999px;
-  background: rgba(81, 207, 102, 0.2);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  color: var(--color-heading);
   font-weight: 700;
 }
 
 .ev-total.invalid {
-  background: rgba(255, 107, 107, 0.25);
-  color: #ffe3e3;
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-line);
+  color: var(--color-danger);
 }
 
 .stat-grid {
@@ -625,13 +622,13 @@ h3 {
 }
 
 .errors {
-  background: rgba(255, 107, 107, 0.2);
-  border: 1px solid rgba(255, 180, 180, 0.5);
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-line);
 }
 
 .warning {
-  background: rgba(255, 212, 59, 0.18);
-  border: 1px solid rgba(255, 225, 120, 0.5);
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-line);
 }
 
 .simulate-button {
@@ -673,11 +670,11 @@ button:disabled {
 }
 
 .summary-card span {
-  color: rgba(255, 255, 255, 0.76);
   font-size: 0.86rem;
 }
 
 .summary-card strong {
+  color: var(--color-heading);
   font-size: 1.05rem;
 }
 
@@ -695,7 +692,7 @@ table {
 th,
 td {
   padding: 8px 5px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid var(--color-line);
   text-align: right;
 }
 
@@ -704,7 +701,6 @@ th:first-child {
 }
 
 thead th {
-  color: rgba(255, 255, 255, 0.72);
   font-size: 0.8rem;
 }
 
@@ -716,7 +712,6 @@ thead th {
 
 .schedule-intro {
   margin: 6px 0 14px;
-  color: rgba(255, 255, 255, 0.76);
   font-size: 0.9rem;
 }
 
@@ -725,7 +720,7 @@ thead th {
   grid-template-columns: 90px minmax(0, 1fr);
   gap: 10px;
   padding: 9px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .schedule-options {
@@ -740,10 +735,6 @@ thead th {
   gap: 12px;
 }
 
-.schedule-option span {
-  color: rgba(255, 255, 255, 0.82);
-}
-
 .breakdown-card {
   min-width: 0;
 }
@@ -753,7 +744,7 @@ thead th {
   justify-content: space-between;
   gap: 12px;
   padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .breakdown-row span {
@@ -769,7 +760,7 @@ thead th {
 }
 
 .assumptions a {
-  color: #fff3bf;
+  color: var(--color-link);
 }
 
 @media (max-width: 680px) {

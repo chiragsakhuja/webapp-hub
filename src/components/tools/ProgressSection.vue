@@ -46,7 +46,6 @@ defineProps<Props>()
   font-size: 0.9rem;
   font-weight: 500;
   margin-bottom: 6px;
-  color: rgba(255, 255, 255, 0.8);
   text-align: left;
   width: 100%;
 }
@@ -54,7 +53,7 @@ defineProps<Props>()
 .progress-bar {
   width: 100%;
   height: 8px;
-  background: rgba(255,255,255,0.3);
+  background: var(--color-track);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -65,14 +64,23 @@ defineProps<Props>()
 
 .progress-fill {
   height: 100%;
-  background: #51cf66;
+  background: var(--color-link);
   transition: width 1s linear;
   border-radius: 4px;
 }
 
 .overall-fill {
-  background: #ffd43b;
+  background: var(--color-accent);
 }
 
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 600px) {
+  .progress-section {
+    margin-bottom: 0;
+  }
 
-</style> 
+  .progress-item {
+    margin-bottom: 8px;
+  }
+}
+</style>

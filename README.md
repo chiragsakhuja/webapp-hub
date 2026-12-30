@@ -4,7 +4,7 @@ A modern, responsive collection of simple single-page tools built with Vue.js an
 
 ## Features
 
-- 🎨 **Beautiful UI**: Inspired by modern design principles with gradient backgrounds and glassmorphism effects
+- 🎨 **Light and dark modes**: Styled to match [chiragsakhuja.com](https://chiragsakhuja.com)
 - 📱 **Mobile-First**: Fully responsive design optimized for all devices
 - ⚡ **Fast & Lightweight**: Built with Vue 3 and Vite for optimal performance
 - 🛠️ **Extensible**: Easy to add new tools to the collection
@@ -14,17 +14,12 @@ A modern, responsive collection of simple single-page tools built with Vue.js an
 
 - Ab Workout Timer
 - Random Countdown
-- Pokémon Emerald Grind Simulator
+- Pokémon Emerald Grind Simulator (at `/pokemon-emerald-grinder`, not listed on the homepage)
 - Tempo Analyzer
 
 ## Design Theme
 
-The webapp features a beautiful gradient background and modern UI elements inspired by contemporary design trends:
-- Gradient backgrounds with purple/blue tones
-- Glassmorphism effects with backdrop filters
-- Rounded corners and smooth transitions
-- Mobile-optimized with proper safe area handling
-- Clean typography with proper contrast
+The look follows chiragsakhuja.com: Montserrat headings, Maven Pro body text, and the logo's blue, purple, and red. All colors are CSS variables in `src/assets/theme.css`, with a light and a dark (plum) set. The site follows the system setting until the visitor uses the toggle.
 
 ## Project Structure
 
@@ -35,7 +30,7 @@ src/
 │       ├── ToolLayout.vue     # Reusable layout for tools
 │       └── [YourTool].vue     # Individual tool components
 ├── views/
-│   └── HomeView.vue           # Landing page with tools grid
+│   └── HomeView.vue           # Landing page with the list of tools
 ├── router/
 │   └── index.ts              # Vue Router configuration
 └── App.vue                   # Main app component
@@ -61,7 +56,7 @@ To add a new tool to the collection:
 2. **Add the route** in `src/router/index.ts`:
    ```typescript
    {
-     path: '/your-tool',
+     path: '/your-tool'
      name: 'your-tool',
      component: () => import('../components/tools/YourTool.vue'),
    }
@@ -73,9 +68,9 @@ To add a new tool to the collection:
      id: 'your-tool',
      name: 'Your Tool',
      description: 'Brief description of what your tool does',
-     icon: '🛠️',
-     path: '/your-tool',
-     status: 'available'
+     icon: 'M4 12h16M12 4v16', // path data for a 24x24 line icon
+     color: 'var(--color-icon-1)',
+     path: '/your-tool'
    }
    ```
 

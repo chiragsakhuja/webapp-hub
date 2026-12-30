@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { BellRingIcon } from 'mdi-vue3'
 import ToolLayout from './ToolLayout.vue'
 
 const minTimeInput = ref<number>()
@@ -211,7 +212,7 @@ const handleStart = async () => {
         class="bell"
         :class="{ 'shake': showBell }"
       >
-        🔔
+        <BellRingIcon />
       </div>
     </div>
   </ToolLayout>
@@ -242,18 +243,18 @@ const handleStart = async () => {
   width: clamp(100px, 30%, 140px);
   padding: 12px 16px;
   font-size: 1rem;
-  border: 2px solid rgba(255,255,255,0.3);
+  border: 1px solid var(--color-field-line);
   border-radius: 8px;
-  background: rgba(255,255,255,0.1);
-  color: white;
+  background: var(--color-field);
+  color: var(--color-heading);
+  font-family: inherit;
   text-align: center;
   transition: all 0.2s ease;
 }
 
 .time-input:focus {
-  outline: none;
-  border-color: #51cf66;
-  background: rgba(255,255,255,0.15);
+  outline: 2px solid var(--color-link);
+  outline-offset: 1px;
 }
 
 .time-input:disabled {
@@ -262,7 +263,7 @@ const handleStart = async () => {
 }
 
 .time-input::placeholder {
-  color: rgba(255,255,255,0.6);
+  color: var(--color-text);
 }
 
 .start-button {
@@ -271,23 +272,13 @@ const handleStart = async () => {
   padding: 16px 32px;
 }
 
-.btn-danger {
-  background: #ff6b6b;
-  color: white;
-}
-
-.btn-danger:hover {
-  background: #ff5252;
-}
-
 .message {
   font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.9);
   text-align: center;
   padding: 16px 24px;
-  background: rgba(255,255,255,0.1);
+  background: var(--color-card);
   border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid var(--color-line);
   min-height: 24px;
   display: flex;
   align-items: center;
@@ -295,9 +286,17 @@ const handleStart = async () => {
 }
 
 .bell {
+  color: var(--color-accent);
   font-size: 3rem;
+  line-height: 1;
   text-align: center;
   margin-top: 20px;
+}
+
+.bell svg {
+  display: block;
+  width: 1em;
+  height: 1em;
 }
 
 .shake {

@@ -150,12 +150,10 @@ function createFrameRenderer(canvas: HTMLCanvasElement, chart: ChartData) {
   background.width = WIDTH
   background.height = HEIGHT
   const still = getContext(background)
-  const gradient = still.createLinearGradient(0, 0, WIDTH, HEIGHT)
-  gradient.addColorStop(0, '#667eea')
-  gradient.addColorStop(1, '#764ba2')
-  still.fillStyle = gradient
+  // The site's dark mode colors, whichever mode the page is in.
+  still.fillStyle = '#150e1d'
   still.fillRect(0, 0, WIDTH, HEIGHT)
-  still.fillStyle = 'rgba(24, 20, 60, 0.6)'
+  still.fillStyle = '#20162c'
   still.beginPath()
   still.roundRect(20, 20, WIDTH - 40, HEIGHT - 40, 16)
   still.fill()
@@ -181,7 +179,7 @@ function createFrameRenderer(canvas: HTMLCanvasElement, chart: ChartData) {
     still.fillText(formatTime(time), layout.xAt(time), layout.bottom + 38)
   }
 
-  still.strokeStyle = '#ffd43b'
+  still.strokeStyle = '#cc96f2'
   still.lineWidth = 4
   still.lineJoin = 'round'
   still.lineCap = 'round'
@@ -201,10 +199,10 @@ function createFrameRenderer(canvas: HTMLCanvasElement, chart: ChartData) {
     if (bpm !== null) {
       context.beginPath()
       context.arc(x, layout.yAt(bpm), 9, 0, Math.PI * 2)
-      context.fillStyle = '#ffd43b'
+      context.fillStyle = '#cc96f2'
       context.fill()
       context.lineWidth = 3
-      context.strokeStyle = '#24204a'
+      context.strokeStyle = '#20162c'
       context.stroke()
     }
 

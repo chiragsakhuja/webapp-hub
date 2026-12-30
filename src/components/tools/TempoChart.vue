@@ -196,7 +196,7 @@ const handleKeydown = (event: KeyboardEvent) => {
 }
 
 .chart:focus-visible {
-  outline: 2px solid #51cf66;
+  outline: 2px solid var(--color-link);
 }
 
 svg {
@@ -205,43 +205,43 @@ svg {
 }
 
 .waveform {
-  fill: rgba(255, 255, 255, 0.22);
+  fill: var(--color-track);
 }
 
 .grid {
-  stroke: rgba(255, 255, 255, 0.14);
+  stroke: var(--color-line);
 }
 
 .label {
-  fill: rgba(255, 255, 255, 0.8);
+  fill: var(--color-text);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .tempo {
   fill: none;
-  stroke: #ffd43b;
+  stroke: var(--color-link);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
 .hover-line {
-  stroke: rgba(255, 255, 255, 0.5);
+  stroke: var(--color-field-line);
 }
 
 .cursor-line {
-  stroke: white;
+  stroke: var(--color-heading);
   stroke-width: 2;
 }
 
 .cursor-handle {
-  fill: white;
+  fill: var(--color-heading);
 }
 
 .marker {
-  fill: #ffd43b;
-  stroke: #24204a;
+  fill: var(--color-link);
+  stroke: var(--color-card);
   stroke-width: 2;
 }
 
@@ -254,7 +254,8 @@ svg {
   align-items: center;
   padding: 4px 10px;
   border-radius: 6px;
-  background: rgba(16, 14, 40, 0.88);
+  border: 1px solid var(--color-line);
+  background: var(--color-body);
   font-size: 0.8rem;
   line-height: 1.3;
   white-space: nowrap;
@@ -262,7 +263,7 @@ svg {
   pointer-events: none;
 }
 
-.tooltip span {
-  color: rgba(255, 255, 255, 0.75);
+.tooltip strong {
+  color: var(--color-heading);
 }
 </style>

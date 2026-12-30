@@ -19,7 +19,7 @@ import { RouterView } from 'vue-router'
 html, body {
   height: 100vh;
   width: 100vw;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
   overflow: hidden; /* Prevent all scrolling */
   margin: 0;
   padding: 0;
@@ -46,74 +46,79 @@ html, body {
   height: 100vh;
   height: 100dvh;
   height: -webkit-fill-available;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  background-attachment: fixed; /* Keep gradient fixed during scroll */
-  color: white;
+  background: var(--color-body);
+  color: var(--color-text);
   position: relative;
   margin: 0;
   padding: 0;
   overflow: hidden; /* Prevent internal scrolling */
 }
 
+h1,
+h2,
+h3 {
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
 /* Common button styles */
 .btn {
-  border: none;
+  border: 1px solid transparent;
   padding: 16px 32px;
+  font-family: var(--font-heading);
   font-size: 1.1rem;
   font-weight: 600;
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
   text-decoration: none;
   display: inline-block;
   text-align: center;
   min-width: 120px;
 }
 
-.btn:hover {
-  transform: translateY(-1px);
-}
-
 .btn-primary {
-  background: #51cf66;
+  background: var(--color-fill);
   color: white;
 }
 
 .btn-primary:hover {
-  background: #40c057;
+  background: var(--color-fill-hover);
 }
 
-.btn-secondary {
-  background: #ffd43b;
-  color: #333;
+.btn-danger {
+  background: var(--color-danger-fill);
+  color: white;
 }
 
-.btn-secondary:hover {
-  background: #fab005;
+.btn-danger:hover {
+  background: var(--color-danger-fill-hover);
 }
 
+.btn-secondary,
 .btn-outline {
   background: transparent;
-  color: white;
-  border: 2px solid rgba(255,255,255,0.6);
+  color: var(--color-link);
+  border-color: currentColor;
 }
 
+.btn-secondary:hover,
 .btn-outline:hover {
-  background: rgba(255,255,255,0.1);
-  border-color: white;
+  background: var(--color-card);
 }
 
 /* Card styles */
 .card {
-  background: rgba(255,255,255,0.15);
-  border-radius: 12px;
+  background: var(--color-card);
+  border-radius: 10px;
   padding: 24px;
-  border: 1px solid rgba(255,255,255,0.2);
-}
-
-.card:hover {
-  background: rgba(255,255,255,0.2);
-  transition: background 0.2s ease;
+  border: 1px solid var(--color-line);
 }
 
 /* Desktop specific adjustments */
